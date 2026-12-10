@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Service usage</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <p class="where">Service usage, <span id="range">loading…</span></p>
+    <form id="filters" class="filters" aria-label="Filter the dashboard">
+      <label>Service
+        <select name="service"><option value="">All services</option></select>
+      </label>
+      <label>From <input type="date" name="from" /></label>
+      <label>To <input type="date" name="to" /></label>
+      <label>Search <input type="search" name="q" placeholder="Service or region" /></label>
+      <button type="reset">Clear filters</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="lead" aria-live="polite">
+      <h1 id="headline">Loading the latest numbers…</h1>
+      <p id="reason"></p>
+    </section>
+
+    <dl id="numbers" class="numbers"></dl>
+
+    <section>
+      <h2>Services</h2>
+      <p class="hint">Worst first. Shaded area on each line is the last 7 days.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Status</th>
+              <th scope="col" class="num">Error rate</th>
+              <th scope="col">Errors per day</th>
+              <th scope="col" class="num">p95, latest day</th>
+              <th scope="col">p95 per day</th>
+              <th scope="col" class="num">Requests</th>
+              <th scope="col" class="num">Cost</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>No days match these filters. Clear the search or widen the dates.</p>
+    </section>
+
+    <section>
+      <h2>Data notes</h2>
+      <p class="hint">Problems found in the source data and what the dashboard did about each.</p>
+      <ul id="notes" class="notes"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

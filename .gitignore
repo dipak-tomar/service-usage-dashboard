@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+.env*
+*.log
+# private notes, not part of the submission
+submission-draft.md
